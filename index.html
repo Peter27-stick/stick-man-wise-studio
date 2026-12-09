@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101323">
+<title>Stick Man Wise Studio</title>
+<style>
+:root{--bg:#0c1020;--panel:#171d32;--panel2:#202943;--text:#f4f6ff;--muted:#aab4ce;--accent:#9b8cff;--line:#303b5c;--good:#7de0b1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111831,#0b0e19 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 17px 16px;background:#10162a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#9b8cff,#47c9b1);display:grid;place-items:center;font-size:25px;color:#101323}
+h1{font-size:20px;margin:0}header p{color:var(--muted);margin:3px 0 0;font-size:12px}
+main{max-width:900px;margin:auto;padding:16px 13px 90px}.hero{padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#24264a,#182d3b);margin-bottom:15px}
+.hero h2{font-size:22px;margin:0 0 6px}.hero p{margin:0;color:#d0d6eb;line-height:1.5}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}nav button{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:10px 14px}
+nav button.active{background:var(--accent);color:#11152a;border-color:var(--accent);font-weight:700}
+.panel{display:none}.panel.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
+h3{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0e1426;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+textarea{min-height:100px;resize:vertical}button.primary{background:var(--accent);color:#101323;border:0;border-radius:12px;padding:12px 15px;font-weight:750;width:100%;margin-top:12px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:5px 5px 0 0}
+.output{white-space:pre-wrap;line-height:1.55;background:#0e1426;border:1px solid var(--line);padding:13px;border-radius:12px;min-height:55px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#283452;color:#cbd4f1;font-size:11px}
+.scene{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#11182b}.scene b{color:#c9c0ff}.scene p{margin:7px 0;white-space:pre-wrap}
+.filelist{display:grid;gap:8px}.fileitem{padding:10px;border:1px solid var(--line);border-radius:10px;background:#11182b;display:flex;justify-content:space-between;gap:8px;align-items:center}
+canvas{width:100%;border-radius:12px;background:#171d32;border:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:700px){main{padding-top:24px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.card{margin-bottom:0}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">☻</div><div><h1>STICK MAN WISE STUDIO</h1><p>Mobile AI Story & Video Workshop · Free starter edition</p></div></div></header>
+<main>
+<section class="hero"><h2>Make a story. Teach a lesson. Make them laugh.</h2><p>Your mobile-friendly workspace for story ideas, 10-second scenes, voice-over, sound, subtitles and thumbnails. No API key required for the starter tools.</p></section>
+<nav id="tabs">
+<button class="active" data-tab="story">✍️ Story</button><button data-tab="scenes">🎬 Scenes</button><button data-tab="voice">🎙️ Voice</button><button data-tab="music">🎵 Music</button><button data-tab="edit">✂️ Edit</button><button data-tab="thumb">🖼️ Thumbnail</button><button data-tab="project">💾 Project</button>
+</nav>
+
+<section id="story" class="panel active">
+<div class="card">
+<h3>AI Story Builder <span class="pill">Template-based · offline</span></h3>
+<label>Story language</label><select id="lang"><option>Filipino</option><option>English</option></select>
+<label>Story type</label><select id="genre"><option value="funny">Funny story with a life lesson</option><option value="motivation">Motivational mindset</option><option value="family">Family / everyday Filipino life</option><option value="school">School / friendship</option><option value="work">Work / money lesson</option></select>
+<label>Main character</label><input id="heroName" value="Toto">
+<label>Story topic</label><input id="topic" value=" taong laging nagpapaliban ng trabaho">
+<label>Target length</label><select id="duration"><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option></select>
+<button class="primary" id="makeStory">Create story package</button>
+<div style="margin-top:14px"><label>Viral hook + story + moral</label><div class="output" id="storyOut">Your story will appear here.</div>
+<button class="secondary" data-copy="storyOut">Copy story</button></div>
+</div>
+</section>
+
+<section id="scenes" class="panel">
+<div class="card"><h3>10-second Scene Splitter</h3><p class="hint">Paste your story or generate one in the Story tab. This splits the narration into short timed scenes and creates visual prompts.</p>
+<textarea id="sceneInput" placeholder="Paste your story here..."></textarea>
+<div class="row"><div><label>Seconds per scene</label><select id="seconds"><option>10</option><option>15</option><option>20</option></select></div><div><label>Visual style</label><select id="visual"><option>Simple black stickman, white background</option><option>Colorful 2D cartoon stickman</option><option>Minimalist cinematic stickman</option></select></div></div>
+<button class="primary" id="splitScenes">Generate scenes</button><div id="sceneOut"></div><button class="secondary" id="copyScenes">Copy all scenes</button></div>
+</section>
+
+<section id="voice" class="panel">
+<div class="card"><h3>Voice-over Studio</h3><p class="hint">Uses the voices already available on your phone/browser. Voice availability and language depend on your device. Internet may be required for some voices.</p>
+<label>Voice-over text</label><textarea id="voiceText" placeholder="Paste narration here..."></textarea>
+<div class="row"><div><label>Voice</label><select id="voiceChoice"><option value="">Default phone voice</option></select></div><div><label>Speed</label><select id="voiceRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></div></div>
+<button class="primary" id="speak">▶ Play voice-over</button><button class="secondary" id="stopSpeak">Stop</button><button class="secondary" id="downloadVoiceText">Download narration (.txt)</button>
+<p class="hint">This starter edition reads text aloud; it does not create a downloadable MP3 recording.</p></div>
+</section>
+
+<section id="music" class="panel">
+<div class="card"><h3>Background Music & Sound FX</h3><p class="hint">Create simple original tones in your browser. These are generated sounds, not commercial songs.</p>
+<label>Mood</label><select id="mood"><option value="funny">Funny / playful</option><option value="emotional">Emotional / heartfelt</option><option value="motivational">Motivational</option><option value="suspense">Suspense</option></select>
+<div class="row"><div><label>Volume</label><input id="volume" type="range" min="0.02" max="0.3" step="0.01" value="0.08"></div><div><label>Tempo</label><select id="tempo"><option value="fast">Fast</option><option value="medium" selected>Medium</option><option value="slow">Slow</option></select></div></div>
+<button class="primary" id="playMusic">▶ Play generated music</button><button class="secondary" id="stopMusic">Stop music</button>
+<p class="hint">For polished tracks, use royalty-free music from sources that clearly state their license. Check the license before uploading.</p></div>
+</section>
+
+<section id="edit" class="panel">
+<div class="card"><h3>Simple Clip Organizer</h3><p class="hint">Choose video clips from your phone, preview them, and arrange your scene order. Final MP4 assembly is best done in a free mobile editor such as CapCut or VN; this starter page does not render a finished MP4.</p>
+<label>Add video clips</label><input id="videoFiles" type="file" accept="video/*" multiple>
+<div id="clipList" class="filelist" style="margin-top:12px"></div>
+<video id="preview" controls playsinline style="width:100%;margin-top:12px;border-radius:12px;background:#000;display:none"></video>
+<button class="secondary" id="clearClips">Clear clips</button></div>
+<div class="card"><h3>Subtitle Maker</h3><label>Paste narration</label><textarea id="subtitleText" placeholder="Paste your voice-over script..."></textarea><label>Seconds per caption</label><select id="captionSecs"><option>3</option><option selected>4</option><option>5</option></select><button class="primary" id="makeSrt">Create SRT subtitles</button><div class="output" id="srtOut"></div><button class="secondary" id="downloadSrt">Download .srt</button></div>
+</section>
+
+<section id="thumb" class="panel">
+<div class="card"><h3>Thumbnail Maker</h3><p class="hint">Create a simple downloadable thumbnail image with editable text.</p>
+<label>Thumbnail headline</label><input id="thumbTitle" value="HE NEVER GAVE UP!">
+<label>Small subtitle</label><input id="thumbSub" value="A funny story with a big lesson">
+<div class="row"><div><label>Format</label><select id="thumbFormat"><option value="youtube">YouTube 16:9</option><option value="shorts">Shorts 9:16</option></select></div><div><label>Background</label><select id="thumbBg"><option value="#25264c">Night purple</option><option value="#174b4b">Deep teal</option><option value="#7b3a25">Warm orange</option><option value="#17253e">Navy</option></select></div></div>
+<canvas id="thumbCanvas" width="1280" height="720"></canvas><button class="primary" id="drawThumb">Update thumbnail</button><button class="secondary" id="downloadThumb">Download PNG</button></div>
+</section>
+
+<section id="project" class="panel">
+<div class="card"><h3>Save & Export Project</h3><p class="hint">Your text project can be saved in this browser or downloaded as a JSON file. Local browser storage may be cleared if you clear website data.</p>
+<button class="primary" id="saveProject">Save project on this device</button><button class="secondary" id="exportProject">Download project JSON</button><label>Import project JSON</label><input id="importProject" type="file" accept=".json,application/json"><p id="saveStatus" class="hint"></p></div>
+<div class="card"><h3>Publishing checklist</h3><div id="checklist">
+<label><input type="checkbox"> Hook is clear in first 3 seconds</label><label><input type="checkbox"> Narration is easy to understand</label><label><input type="checkbox"> Visuals match every scene</label><label><input type="checkbox"> Music is licensed for YouTube use</label><label><input type="checkbox"> Thumbnail text is readable on phone</label><label><input type="checkbox"> Title, description and hashtags are ready</label></div></div>
+</section>
+<footer>STICK MAN WISE STUDIO · Starter edition · Built for phone screens</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let currentStory="",currentScenes="",currentSrt="",clips=[],audioCtx=null,oscillators=[];
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).textContent)));
+function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Please select and copy the text.'));else alert('Please select and copy the text.')}
+function makeStory(){
+ const name=$('heroName').value.trim()||'Toto',topic=$('topic').value.trim()||'a bad habit',lang=$('lang').value,genre=$('genre').value,dur=+$('duration').value;
+ const en=lang==='English';
+ let hook,body,lesson;
+ if(genre==='funny'){hook=en?`What happens when ${name} tries to avoid ${topic}? The whole neighborhood learns a lesson!`:`Akala ni ${name} madadaan sa diskarte ang lahat… pero ang simpleng ${topic} ang muntik nang magpahamak sa kanya!`;body=en?`${name} was known for making big promises but taking tiny actions. One morning, ${name} decided that today would be different. But then came one excuse, then another. A small problem became a bigger mess, and everyone around had to deal with the result. Instead of blaming other people, ${name} finally admitted the mistake. The next day, ${name} made a simple plan and followed it one step at a time. It was not magic, and it was not instant success. It was consistency.`:`Si ${name} ay kilala sa maraming pangako pero kaunting gawa. Isang umaga, sinabi niyang magbabago na siya. Pero maya-maya, may dahilan na naman. “Mamaya na,” sabi niya. Lumipas ang oras, dumami ang problema, at pati mga taong umaasa sa kanya ay nadamay. Nang mapansin niyang siya pala ang dahilan, wala na siyang ibang masisi. Humingi siya ng tawad at gumawa ng simpleng plano. Kinabukasan, sinimulan niya sa maliit na hakbang. Hindi biglaan ang pagbabago, pero araw-araw niya itong pinanindigan.`;lesson=en?`The lesson: excuses may feel comfortable today, but responsibility makes tomorrow easier. Start small, and keep your word.`:`Aral: Ang dahilan, panandaliang ginhawa lang. Ang disiplina at pagtupad sa pangako ang tunay na magpapabago sa buhay mo. Simulan sa maliit, pero panindigan araw-araw.`;}
+ else if(genre==='motivation'){hook=en?`Nobody believed in ${name}—until one small decision changed everything.`:`Walang naniwala kay ${name}, pero isang simpleng desisyon ang nagpabago sa takbo ng buhay niya.`;body=en?`${name} kept comparing their beginning to someone else's success. Every failure felt like proof that giving up was the right choice. One day, a friend asked a simple question: “Did you really fail, or did you stop learning?” That question stayed. ${name} chose one goal, broke it into small steps, and worked quietly. Progress was slow, but it was real. Months later, the biggest change was not the money or praise—it was the confidence built by keeping promises to oneself.`:`Palaging ikinukumpara ni ${name} ang sariling simula sa tagumpay ng iba. Sa bawat pagkakamali, pakiramdam niya talo na siya. Isang araw, may nagtanong: “Bigo ka ba talaga, o tumigil ka lang matuto?” Hindi nawala sa isip niya ang tanong na iyon. Pumili siya ng isang pangarap at hinati iyon sa maliliit na hakbang. Mabagal ang progreso, pero tuloy-tuloy. Kalaunan, hindi lang resulta ang nagbago. Mas naging matatag ang loob niya dahil natuto siyang tuparin ang pangako sa sarili.`;lesson=en?`The lesson: you do not need to win every day. You only need to keep moving and learn from yesterday.`:`Aral: Hindi kailangang manalo ka araw-araw. Ang mahalaga, bumangon ka, matuto, at magpatuloy.`;}
+ else {hook=en?`A small everyday moment taught ${name} a lesson money could never buy.`:`Isang simpleng pangyayari sa pamilya ang nagturo kay ${name} ng aral na hindi kayang bilhin ng pera.`;body=en?`${name} was so busy chasing daily responsibilities that the people at home only saw a tired face and a distracted mind. A small misunderstanding turned into silence. Later, ${name} noticed the little things that had been ignored: a meal saved, a message unanswered, a person waiting to talk. There was no grand speech. Just an honest apology, a little time together, and a promise to listen better. The problem did not disappear overnight, but the family began to understand each other again.`:`Abala si ${name} sa paghahanapbuhay at pag-asikaso ng responsibilidad. Sa sobrang pagod, minsan nakakalimutan niyang kamustahin ang mga taong naghihintay sa kanya sa bahay. Isang maliit na hindi pagkakaunawaan ang nauwi sa katahimikan. Nang mapansin niya ang mga simpleng bagay—pagkaing itinabi, mensaheng hindi nasagot, at taong gustong makausap siya—napaisip siya. Hindi kailangan ng malaking regalo. Isang tapat na paghingi ng tawad, oras, at pakikinig ang sinimulan niya. Hindi agad nawala ang problema, pero unti-unting bumalik ang pag-unawa.`;lesson=en?`The lesson: people may forget what you bought them, but they remember whether you made time to care.`:`Aral: Maaaring makalimutan ng pamilya ang mga regalong ibinigay mo, pero hindi nila malilimutan kung naglaan ka ng oras at malasakit.`;}
+ currentStory=`HOOK:\n${hook}\n\nSTORY:\n${body}\n\nLIFE LESSON:\n${lesson}\n\nENDING CTA:\n${en?'If this story reminded you of someone, share it with them. Follow Stick Man Wise for more stories with lessons.':'Kung may naalala ka sa kuwentong ito, i-share mo sa kanya. Follow ang Stick Man Wise para sa mas marami pang kuwentong may aral.'}`;
+ $('storyOut').textContent=currentStory;$('sceneInput').value=body;$('voiceText').value=body;$('subtitleText').value=body;
+}
+$('makeStory').onclick=makeStory;
+function splitText(text,seconds,style){let words=text.trim().split(/\s+/).filter(Boolean),chunk=Math.max(12,Math.round(seconds*2.1)),arr=[];for(let i=0;i<words.length;i+=chunk)arr.push(words.slice(i,i+chunk).join(' '));return arr.map((t,i)=>`SCENE ${i+1} · ${seconds} seconds\nVOICE-OVER: ${t}\nVISUAL PROMPT: ${style}; one consistent simple stickman character, clear body language showing this narration, clean composition, readable action, no text, same character design in every scene.\nCAMERA: Medium shot, gentle movement, keep character centered.`).join('\n\n');}
+$('splitScenes').onclick=()=>{let t=$('sceneInput').value.trim();if(!t){alert('Paste or create a story first.');return}currentScenes=splitText(t,+$('seconds').value,$('visual').value);$('sceneOut').innerHTML='';currentScenes.split('\n\n').forEach(s=>{let d=document.createElement('div');d.className='scene';d.textContent=s;$('sceneOut').appendChild(d)});};
+$('copyScenes').onclick=()=>copyText(currentScenes);
+function loadVoices(){let vs=speechSynthesis.getVoices();$('voiceChoice').innerHTML='<option value="">Default phone voice</option>';vs.forEach((v,i)=>{let o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';$('voiceChoice').appendChild(o)});}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('Text-to-speech is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('voiceText').value);let v=speechSynthesis.getVoices()[$('voiceChoice').value];if(v)u.voice=v;u.rate=+$('voiceRate').value;speechSynthesis.speak(u)};
+$('stopSpeak').onclick=()=>speechSynthesis.cancel();
+$('downloadVoiceText').onclick=()=>download('stickman-voiceover.txt',$('voiceText').value,'text/plain');
+function download(name,data,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('playMusic').onclick=()=>{stopMusic();let AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Audio is not supported.');return}audioCtx=new AC();let mood=$('mood').value,vol=+$('volume').value,tempo=$('tempo').value;let seq=mood==='funny'?[523,659,784,659,880,784,659,523]:mood==='emotional'?[392,440,494,440,349,392,440,392]:mood==='motivational'?[392,494,587,659,587,494,523,659]:[220,233,196,174,196,220,165,196];let idx=0,step=tempo==='fast'?.22:tempo==='slow'?.65:.4;function note(){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=mood==='funny'?'triangle':'sine';o.frequency.value=seq[idx%seq.length];g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(vol,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+step*.9);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+step);oscillators.push(o);idx++;musicTimer=setTimeout(note,step*1000)}note();};
+let musicTimer=null;function stopMusic(){if(musicTimer)clearTimeout(musicTimer);musicTimer=null;if(audioCtx){audioCtx.close();audioCtx=null}oscillators=[]}
+$('stopMusic').onclick=stopMusic;
+$('videoFiles').onchange=e=>{[...e.target.files].forEach(f=>clips.push({name:f.name,url:URL.createObjectURL(f)}));renderClips()};
+function renderClips(){let box=$('clipList');box.innerHTML='';clips.forEach((c,i)=>{let d=document.createElement('div');d.className='fileitem';let s=document.createElement('span');s.textContent=(i+1)+'. '+c.name;s.style.overflow='hidden';s.style.textOverflow='ellipsis';let group=document.createElement('span');['↑','↓','▶','✕'].forEach((sym,j)=>{let b=document.createElement('button');b.className='secondary';b.textContent=sym;b.onclick=()=>{if(j===0&&i>0)[clips[i-1],clips[i]]=[clips[i],clips[i-1]];if(j===1&&i<clips.length-1)[clips[i+1],clips[i]]=[clips[i],clips[i+1]];if(j===2){$('preview').src=c.url;$('preview').style.display='block';$('preview').play()}if(j===3){URL.revokeObjectURL(c.url);clips.splice(i,1)}renderClips()};group.appendChild(b)});d.append(s,group);box.appendChild(d)})}
+$('clearClips').onclick=()=>{clips.forEach(c=>URL.revokeObjectURL(c.url));clips=[];renderClips();$('preview').removeAttribute('src');$('preview').style.display='none'};
+function timeSrt(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=Math.floor(s%60),ms=Math.round((s-Math.floor(s))*1000);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')},${String(ms).padStart(3,'0')}`}
+$('makeSrt').onclick=()=>{let words=$('subtitleText').value.trim().split(/\s+/).filter(Boolean),n=+$('captionSecs').value,chunk=8,lines=[];for(let i=0;i<words.length;i+=chunk){let start=(i/chunk)*n,end=start+n;lines.push(`${lines.length+1}\n${timeSrt(start)} --> ${timeSrt(end)}\n${words.slice(i,i+chunk).join(' ')}\n`)}currentSrt=lines.join('\n');$('srtOut').textContent=currentSrt||'Paste narration first.'};
+$('downloadSrt').onclick=()=>download('stickman-subtitles.srt',currentSrt,'text/plain');
+function drawThumb(){let c=$('thumbCanvas'),ctx=c.getContext('2d'),vertical=$('thumbFormat').value==='shorts';c.width=vertical?720:1280;c.height=vertical?1280:720;ctx.fillStyle=$('thumbBg').value;ctx.fillRect(0,0,c.width,c.height);let grad=ctx.createLinearGradient(0,0,c.width,c.height);grad.addColorStop(0,'rgba(160,140,255,.45)');grad.addColorStop(1,'rgba(0,0,0,.4)');ctx.fillStyle=grad;ctx.fillRect(0,0,c.width,c.height);let cx=c.width*.5,cy=c.height*(vertical?.38:.48),r=vertical?105:95;ctx.strokeStyle='white';ctx.lineWidth=18;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy-r,r*.55,0,Math.PI*2);ctx.moveTo(cx,cy);ctx.lineTo(cx,cy+r*1.5);ctx.moveTo(cx,cy+30);ctx.lineTo(cx-r,cy+r*.8);ctx.moveTo(cx,cy+30);ctx.lineTo(cx+r,cy+r*.8);ctx.moveTo(cx,cy+r*1.5);ctx.lineTo(cx-r*.65,cy+r*2.3);ctx.moveTo(cx,cy+r*1.5);ctx.lineTo(cx+r*.65,cy+r*2.3);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=`900 ${vertical?54:76}px system-ui`;wrapText(ctx,$('thumbTitle').value.toUpperCase(),c.width/2,c.height*(vertical?.78:.78),c.width*.88,vertical?62:88);ctx.font=`600 ${vertical?27:34}px system-ui`;ctx.fillStyle='#d9e0ff';ctx.fillText($('thumbSub').value,c.width/2,c.height*(vertical?.94:.93));}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='',lines=[];for(let w of words){let test=line+w+' ';if(ctx.measureText(test).width>maxWidth&&line){lines.push(line.trim());line=w+' '}else line=test}lines.push(line.trim());let start=y-(lines.length-1)*lineHeight/2;lines.forEach((l,i)=>ctx.fillText(l,x,start+i*lineHeight))}
+$('drawThumb').onclick=drawThumb;$('downloadThumb').onclick=()=>{let a=document.createElement('a');a.download='stickman-thumbnail.png';a.href=$('thumbCanvas').toDataURL('image/png');a.click()};drawThumb();
+function projectData(){return {app:'Stick Man Wise Studio',version:1,story:currentStory,scenes:currentScenes,voice:$('voiceText').value,topic:$('topic').value,hero:$('heroName').value,language:$('lang').value}}
+$('saveProject').onclick=()=>{localStorage.setItem('smw-project',JSON.stringify(projectData()));$('saveStatus').textContent='Saved in this browser on this device.'};
+$('exportProject').onclick=()=>download('stick-man-wise-project.json',JSON.stringify(projectData(),null,2),'application/json');
+$('importProject').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let p=JSON.parse(await f.text());currentStory=p.story||'';currentScenes=p.scenes||'';$('storyOut').textContent=currentStory;$('sceneInput').value=currentStory;$('voiceText').value=p.voice||'';$('heroName').value=p.hero||'Toto';$('topic').value=p.topic||'';$('lang').value=p.language||'Filipino';$('saveStatus').textContent='Project imported.'}catch(err){alert('Invalid project JSON file.')}};
+</script>
+</body></html>
